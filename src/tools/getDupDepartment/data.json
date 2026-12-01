@@ -1,0 +1,86 @@
+[
+  {
+    "departmentId": "D001",
+    "code": "86770|",
+    "name": "总部",
+    "parentId": null
+  },
+  {
+    "departmentId": "D001",
+    "code": "86770|86773|",
+    "name": "总部-研发部",
+    "parentId": "D001"
+  },
+  {
+    "departmentId": "D001",
+    "code": "86770|86773|96594|",
+    "name": "总部-研发部-前端组",
+    "parentId": "D001"
+  },
+  {
+    "departmentId": "D001",
+    "code": "86770|86773|99146|",
+    "name": "总部-研发部-后端组",
+    "parentId": "D001"
+  },
+  {
+    "departmentId": "D001",
+    "code": "86770|86780|",
+    "name": "总部-市场部",
+    "parentId": "D001"
+  },
+  {
+    "departmentId": "D002",
+    "code": "86790|",
+    "name": "分公司A",
+    "parentId": null
+  },
+  {
+    "departmentId": "D002",
+    "code": "86790|86800|",
+    "name": "分公司A-销售部",
+    "parentId": "D002"
+  },
+  {
+    "departmentId": "D002",
+    "code": "86790|86800|86810|",
+    "name": "分公司A-销售部-华东区",
+    "parentId": "D002"
+  },
+  {
+    "departmentId": "D002",
+    "code": "86790|86820|",
+    "name": "分公司A-财务部",
+    "parentId": "D002"
+  },
+  {
+    "departmentId": "D003",
+    "code": "86830|",
+    "name": "分公司B",
+    "parentId": null
+  },
+  {
+    "departmentId": "D003",
+    "code": "86830|86840|",
+    "name": "分公司B-技术部",
+    "parentId": "D003"
+  },
+  {
+    "departmentId": "D004",
+    "code": "86850|",
+    "name": "独立部门",
+    "parentId": null
+  },
+  {
+    "departmentId": "D005",
+    "code": "86860|",
+    "name": "行政部",
+    "parentId": null
+  },
+  {
+    "departmentId": "D005",
+    "code": "86860|86870|",
+    "name": "行政部-人力资源",
+    "parentId": "D005"
+  }
+]

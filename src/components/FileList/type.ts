@@ -1,4 +1,4 @@
-import { FileInfo } from 'gyc-components';
+import { BaseFileInfo, FileInfo } from 'gyc-components';
 
 /** 操作类型 目前支持 preview download delete */
 export type ActionType = 'preview' | 'download' | 'delete';
@@ -19,3 +19,7 @@ export type FileActionsType = (
     }
   | ActionType
 )[];
+
+export type FileInfoWithPreview = BaseFileInfo & {
+  openPreviewModal: () => void;
+};

@@ -8,6 +8,7 @@ import {
   ActionType,
   FileActionsType,
   FileInfo,
+  FileInfoWithPreview,
   downloadFile,
   getFileInfo,
 } from 'gyc-components';
@@ -16,16 +17,25 @@ import React from 'react';
 const actionTypeMap: Record<ActionType, any> = {
   preview: {
     render: () => <EyeOutlined />,
-  },
-  download: {
-    render: () => <VerticalAlignBottomOutlined />,
-    onClick: (fileInfo: FileInfo) => {
-      const resFileInfo = getFileInfo(fileInfo);
-      if (!resFileInfo.fileUrl) {
+    onClick: (fileInfo: FileInfoWithPreview) => {
+      if (!fileInfo.fileUrl) {
         message.warning('文件不存在');
         return;
       }
-      downloadFile(resFileInfo.fileUrl, resFileInfo.fileName);
+      fileInfo.openPreviewModal();
+    },
+  },
+  download: {
+    render: () => <VerticalAlignBottomOutlined />,
+    onClick: (fileInfo: FileInfoWithPreview) => {
+      if (!fileInfo.fileUrl) {
+        message.warning('文件不存在');
+        return;
+      }
+      downloadFile({
+        fileUrl: fileInfo.fileUrl,
+        fileName: fileInfo.fileName,
+      });
       message.success('下载成功');
     },
   },

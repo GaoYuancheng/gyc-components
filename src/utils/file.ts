@@ -2,7 +2,15 @@ export type FileUrl = {
   fileUrl?: string;
   url?: string;
   fileurl?: string;
-} & ({ fileUrl: string } | { url: string } | { fileurl: string });
+  previewUrl?: string;
+  downloadUrl?: string;
+} & (
+  | { fileUrl: string }
+  | { url: string }
+  | { fileurl: string }
+  | { previewUrl: string }
+  | { downloadUrl: string }
+);
 
 export type FileSize = {
   fileSize?: number;
@@ -13,8 +21,14 @@ export type FileSize = {
 export type FileUuid = {
   fileUuid?: string;
   fileuuid?: string;
+  fileUUID?: string;
   uuid?: string;
-} & ({ fileUuid: string } | { fileuuid: string } | { uuid: string });
+} & (
+  | { fileUuid: string }
+  | { fileuuid: string }
+  | { fileUUID: string }
+  | { uuid: string }
+);
 
 export type FileName = {
   fileName?: string;
@@ -29,6 +43,7 @@ export type BaseFileInfo = {
   fileSize: number;
   fileUrl: string;
   fileUuid: string;
+  previewUrl?: string;
 };
 
 export const imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'];
@@ -113,8 +128,8 @@ export const getFileInfo = (fileInfo: Partial<FileInfo>) => {
   } as BaseFileInfo;
 };
 
-interface downloadFileOptions {
-  useFetch: boolean;
+interface DownloadFileOptions {
+  useFetch?: boolean;
 }
 
 // 文件下载使用a标签
@@ -142,7 +157,7 @@ export const downloadFileUseFetch = (fileInfo: FileUrl & FileName) => {
 // 文件下载
 export const downloadFile = (
   fileInfo: FileUrl & FileName,
-  { useFetch = false }: downloadFileOptions,
+  { useFetch = false }: DownloadFileOptions = {},
 ) => {
   const { fileUrl, fileName } = getFileInfo(fileInfo);
   if (useFetch) {

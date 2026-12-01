@@ -12,3 +12,5 @@ esm
 lib
 umd
 rollupDist
+
+.workbuddy

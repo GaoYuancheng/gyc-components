@@ -1,8 +1,9 @@
 import { convertFileSize, FileInfo, getFileInfo, Unit } from 'gyc-components';
-import React from 'react';
-import { FileActionsType } from '../type';
+import React, { useState } from 'react';
+import { FileActionsType, FileInfoWithPreview } from '../type';
 import FileActions from './FileActions';
 import FileIcon from './FileIcon';
+import FilePreviewModal from './FilePreviewModal';
 
 export interface FileItemOptions {
   /** 文件大小单位 B K M G 默认 B */
@@ -32,8 +33,12 @@ const FileItem: React.FC<FileItemProps> = ({
   const { fileSize: fileSizeOptions } = options || {};
 
   const { unit = 'B', finalUnit = 'k' } = fileSizeOptions || {};
+  const [filePreviewModalOpen, setFilePreviewModalOpen] = useState(false);
 
-  const resFileInfo = getFileInfo(fileInfo);
+  const resFileInfo: FileInfoWithPreview = {
+    ...getFileInfo(fileInfo),
+    openPreviewModal: () => setFilePreviewModalOpen(true),
+  };
 
   const { fileName = '', fileSize } = resFileInfo;
 
@@ -61,7 +66,12 @@ const FileItem: React.FC<FileItemProps> = ({
       {showFileSize && (
         <div>{`${convertFileSize(fileSize, unit, finalUnit)}${finalUnit}`}</div>
       )}
-      <FileActions fileInfo={fileInfo} actions={actions} />
+      <FileActions fileInfo={resFileInfo} actions={actions} />
+      <FilePreviewModal
+        fileInfo={resFileInfo}
+        open={filePreviewModalOpen}
+        onCancel={() => setFilePreviewModalOpen(false)}
+      />
     </div>
   );
 };
